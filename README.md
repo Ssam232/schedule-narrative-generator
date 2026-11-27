@@ -1,6 +1,6 @@
 # Schedule Narrative Generator
 
-Drafts the monthly schedule progress report from Primavera P6 XER exports. The report can be edited on the page, then downloaded as a Word (.docx) file with its charts, copied into Word or an email, or saved as Markdown.
+Drafts schedule progress reports from Primavera P6 XER exports: a monthly narrative, or the Works Schedule Progress Report of a Schedule 13 contract. The report can be edited on the page, then downloaded as a Word (.docx) file with its charts, copied into Word or an email, or saved as Markdown.
 
 Live app: https://schedule-narrative-generator.streamlit.app
 
@@ -12,7 +12,7 @@ XER files are read by JavaScript in the visitor's own browser. They are never up
 - **The page cannot connect anywhere.** `index.html` carries a Content Security Policy that lets the browser run only the page's own scripts (by hash) and blocks every network request, form submission, frame and worker. Even a damaged or malicious XER file could not send data out.
 - **Schedule text is never run as code.** Every name from a file, and everything typed into the page, is escaped before display and in the Word and Markdown exports. This is tested with XER files full of script-like text.
 - **No third parties.** Fonts are embedded in the page, so it loads nothing from Google or any CDN. There are no analytics, trackers, cookies or ads, and `.streamlit/config.toml` turns off Streamlit's usage statistics.
-- **What stays in the browser:** settings only (the Prepared by name, light or dark mode, chosen target dates and end activity, element keywords), in local storage on that device. The page's **Clear saved settings** button removes them.
+- **What stays in the browser:** settings only (the Prepared by name, light or dark mode, the report format, chosen target dates and end activity, element keywords), in local storage on that device. The page's **Clear saved settings** button removes them.
 - **Hosting:** Streamlit Community Cloud serves the page and, like any web host, can see that a visit happened (for example the visitor's IP address). The offline copy of `index.html` needs no host at all.
 
 ## What the report contains
@@ -27,6 +27,23 @@ XER files are read by JavaScript in the visitor's own browser. They are never up
 8. **Progress this period**, 9. **Look-ahead** and 10. **Basis of the report**.
 
 Highlighted blanks mark the places that need the scheduler's input, such as causes, explanations and recovery actions.
+
+## Schedule 13 format
+
+The **Report format** switch (Report details) changes the report to the Works Schedule Progress Report of a Schedule 13 contract. It is written by the same rules from the same analysis, so only the figures change from one schedule to the next. It uses the contract's terms (Works Milestones, Target Dates, Working Days, Near Critical Path Activities) and its numbering:
+
+1. **Executive Summary**: progress, Works Milestones achieved, variances from the Baseline Works Schedule, the Draft Baseline under review, issues and risks.
+2. **Update to Project Description, Schedule Integration Process**: activity counts and changes, phases (first WBS level), activities that depend on Subcontractors, vendors, third parties or the Owner, and changes to the WBS.
+3. **Schedule Analysis**, items A to L: Works Milestone forecasts, forecasts against the established dates, contingency and float variance in calendar days, the float trend graph, the events of each period, Near Critical activities whose float changed by 5 Working Days or more, Near Critical Path Activities for each Target Date, the risk of delay table, the ratio of critical and near-critical task dependent activities for each Target Date, activities held on the data date, started activities whose remaining duration has not fallen, and the calendars and shifts.
+4. **Critical Path Analysis**, items A to M: the critical path risk for each Target Date, a Gantt chart of the Critical and Near Critical Path Activities, progress against plan, float consumed, work more than 20 Working Days behind the Baseline or 5 behind the preceding schedule, critical path changes, new near-critical work, missed starts and finishes, provisions for Substantial Completion, the **Target Date and Critical Path Variances** table (columns I to VII, with the Works Milestones due in the next 12 weeks), delays and measures, and the longest path to each Target Date with the first ten float paths.
+5. **Modification Log**: every modification with its previous and updated value, changes to the P6 scheduling options and calendars, and a blank for each discrete explanation and the Submission Register IDs.
+6. **Resources**: labour hours planned, earned, spent and to complete (chart and tables), the peak labour requirement of each resource, and major equipment on Critical and Near Critical Path Activities in the period and the next 90 days.
+7. **Progress Performance Management**: the S-curve, the SPI trend, the indicators, and earned value metrics for the whole project, each bridge, procurement and construction, each category of the Works and each activity.
+8. **Potential Changes**, 9. **Submittal Review** and 12. **General Assumptions Update**: registers of the activities whose names refer to changes (for example "CO-04"), submittals and reviews, and weather, traffic, environmental, utility, access or permit restrictions.
+10. **Progressed Key Commodities Curves** and 11. **Actual Production Rates**: material quantities planned, installed and forecast, actual rates per working hour by work type, and the rates required to meet the Target Dates.
+13. **Other**, with the basis of the report.
+
+The **Schedule 13 settings** choose the document (Works Schedule Progress Report, Recovery Works Schedule Report or Three Week Look-Ahead Schedule), the Owner's name as written in the contract, and the thresholds (5 and 20 Working Days, 12 weeks and 90 days by default). In this format the element list defaults to the categories the contract names for earned value reporting.
 
 The **Light / Dark** switch in the top bar changes the page's colours. It starts on your system setting and remembers your choice in that browser; the Word file and copied text always use the light, printable colours.
 
