@@ -13,6 +13,7 @@ XER files are read by JavaScript in the visitor's own browser. They are never up
 - **Schedule text is never run as code.** Every name from a file, and everything typed into the page, is escaped before display and in the Word and Markdown exports. This is tested with XER files full of script-like text.
 - **No third parties.** Fonts are embedded in the page, so it loads nothing from Google or any CDN. There are no analytics, trackers, cookies or ads, and `.streamlit/config.toml` turns off Streamlit's usage statistics.
 - **What stays in the browser:** settings only (the Prepared by name, light or dark mode, the report format, chosen target dates and end activity, element keywords), in local storage on that device. The page's **Clear saved settings** button removes them.
+- **Password:** the Streamlit app asks for a password before showing the page. It is kept in the app's Streamlit secrets as `APP_PASSWORD` (Manage app > Settings > Secrets), never in this repository. Without it set, the app stays locked. Note that `index.html` itself is public while this repository is public.
 - **Hosting:** Streamlit Community Cloud serves the page and, like any web host, can see that a visit happened (for example the visitor's IP address). The offline copy of `index.html` needs no host at all.
 
 ## What the report contains
@@ -66,6 +67,7 @@ A fictional sample bridge project (a baseline and seven monthly updates) loads o
 - `requirements.txt`: the Streamlit version the app was tested with
 - `favicon.png`: browser tab icon
 - `.streamlit/config.toml`: turns off Streamlit's usage statistics
+- `.gitignore`: keeps a local `.streamlit/secrets.toml` (the password) out of the repository
 - `OFL.txt`: licence for the fonts embedded in the page (Barlow, Barlow Semi Condensed, Carlito and IBM Plex Mono, SIL Open Font License 1.1)
 
 ## Deploy on Streamlit Community Cloud
